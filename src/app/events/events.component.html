@@ -1,0 +1,59 @@
+<div class="main-bg">
+  <div class="header-bar">
+    <div><strong>Big Weekender Event</strong></div>
+    <button class="btn-gray">Event live info</button>
+  </div>
+  <div class="events-container">
+    <button class="btn-gray" style="margin-bottom: 1.5rem;" (click)="showPopup = true">+ Add Event</button>
+    <div class="event-card" *ngFor="let event of events">
+      <div class="card-left">
+        <!-- Replace with icons or vertical text as needed -->
+        <span>ICON</span>
+      </div>
+      <div class="card-content">
+        <div class="event-header">
+          <span class="event-title">{{ event.title }}</span>
+          <span class="status-demo">Status: {{ event.status }}</span>
+        </div>
+        <div class="event-meta">
+          <span><i class="fa fa-calendar"></i> {{ event.date }}</span>
+          <span><i class="fa fa-clock"></i> {{ event.days }} days</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn-gray" (click)="editEvent(event)">Settings</button>
+          <button class="btn-gray">Preview Activity</button>
+        </div>
+      </div>
+      <div class="card-right">
+        <div class="price">£{{ event.price }}</div>
+        <button class="btn-green">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup for Add/Edit Event -->
+  <div class="popup" *ngIf="showPopup">
+    <div class="popup-inner">
+      <h3>{{ newEvent.id ? 'Edit Event' : 'Add Event' }}</h3>
+      <form (ngSubmit)="addEvent()">
+        <input [(ngModel)]="newEvent.title" name="title" placeholder="Event Name" required />
+        <input [(ngModel)]="newEvent.date" name="date" type="date" required />
+        <input [(ngModel)]="newEvent.time" name="time" type="time" required />
+        <input [(ngModel)]="newEvent.status" name="status" placeholder="Status" required />
+        <input [(ngModel)]="newEvent.price" name="price" type="number" placeholder="Price" required />
+        <input [(ngModel)]="newEvent.spaces" name="spaces" type="number" placeholder="Spaces Available" required />
+        <input [(ngModel)]="newEvent.image" name="image" placeholder="Image URL" required />
+        <input [(ngModel)]="newEvent.days" name="days" type="number" placeholder="Days" required />
+        <select [(ngModel)]="selectedSubcategory" name="subcategory" required>
+          <option *ngFor="let sub of subcategoriesMap[selectedCategory]" [value]="sub">
+            {{ sub }}
+          </option>
+        </select>
+        <div class="popup-actions">
+          <button type="submit">{{ newEvent.id ? 'Update' : 'Add' }} Event</button>
+          <button type="button" (click)="showPopup = false">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
